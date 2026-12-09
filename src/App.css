@@ -1,5 +1,8 @@
+@import 'https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css';
+
 .App {
-  text-align: center;
+  /* text-align: center; */
+  margin-top: 3%
 }
 
 .App-logo {
