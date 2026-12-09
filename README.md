@@ -1,68 +1,53 @@
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+# D&D Ability Calculator
 
-## Available Scripts
+A point-buy calculator for Dungeons & Dragons ability scores. Pick a base score
+(6–20) and racial bonus for each ability to see the final score, its modifier,
+and the total points spent against your budget.
 
-In the project directory, you can run:
+Deployed on [Vercel](https://vercel.com).
 
-### `yarn start`
+Built with [React 19](https://react.dev) and [Vite](https://vite.dev), tested with
+[Vitest](https://vitest.dev) and [Testing Library](https://testing-library.com).
 
-Runs the app in the development mode.<br />
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## Requirements
 
-The page will reload if you make edits.<br />
-You will also see any lint errors in the console.
+- Node.js 22.22+ or 24.15+ (see `.nvmrc`; run `nvm use` to switch)
 
-### `yarn test`
+## Getting started
 
-Launches the test runner in the interactive watch mode.<br />
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```bash
+npm install
+npm run dev
+```
 
-### `yarn build`
+Then open <http://localhost:3000>.
 
-Builds the app for production to the `build` folder.<br />
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Scripts
 
-The build is minified and the filenames include the hashes.<br />
-Your app is ready to be deployed!
+| Command            | What it does                                        |
+| ------------------ | --------------------------------------------------- |
+| `npm run dev`      | Start the dev server with hot reload (alias: `start`) |
+| `npm test`         | Run tests in watch mode                             |
+| `npm run test:run` | Run tests once (used in CI)                         |
+| `npm run lint`     | Lint the project with ESLint                        |
+| `npm run build`    | Create a production build in `dist/`                |
+| `npm run preview`  | Serve the production build locally                  |
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Project layout
 
-### `yarn eject`
+- `src/abilities.js`: scoring rules (modifiers, point-buy costs), unit-tested
+  in `src/abilities.test.js`
+- `src/App.jsx`: the calculator UI (React Bootstrap)
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+## Deployment
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+The app is hosted on Vercel, connected to this GitHub repository. Vercel
+detects Vite automatically (build command `npm run build`, output `dist/`):
+pushes to `master` deploy to production, and every pull request gets a
+preview URL.
 
-Instead, it will copy all the configuration files and the transitive dependencies (Webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+## Continuous integration
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/code-splitting
-
-### Analyzing the Bundle Size
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size
-
-### Making a Progressive Web App
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app
-
-### Advanced Configuration
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/advanced-configuration
-
-### Deployment
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/deployment
-
-### `yarn build` fails to minify
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify
+GitHub Actions (`.github/workflows/ci.yml`) runs lint, tests, build and
+`npm audit` on Node 22 and 24 for every push and pull request. Dependabot
+(`.github/dependabot.yml`) opens weekly grouped dependency updates.
