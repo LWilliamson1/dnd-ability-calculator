@@ -1,6 +1,10 @@
 # D&D Ability Calculator
 
-A React app for calculating Dungeons & Dragons ability scores.
+A point-buy calculator for Dungeons & Dragons ability scores. Pick a base score
+(6–20) and racial bonus for each ability to see the final score, its modifier,
+and the total points spent against your budget.
+
+Live at <https://lwilliamson1.github.io/dnd-ability-calculator/>.
 
 Built with [React 19](https://react.dev) and [Vite](https://vite.dev), tested with
 [Vitest](https://vitest.dev) and [Testing Library](https://testing-library.com).
@@ -16,7 +20,7 @@ npm install
 npm run dev
 ```
 
-Then open <http://localhost:3000>.
+Then open <http://localhost:3000/dnd-ability-calculator/>.
 
 ## Scripts
 
@@ -28,6 +32,13 @@ Then open <http://localhost:3000>.
 | `npm run lint`     | Lint the project with ESLint                        |
 | `npm run build`    | Create a production build in `build/`               |
 | `npm run preview`  | Serve the production build locally                  |
+| `npm run deploy`   | Build and publish `build/` to the `gh-pages` branch |
+
+## Project layout
+
+- `src/abilities.js`: scoring rules (modifiers, point-buy costs), unit-tested
+  in `src/abilities.test.js`
+- `src/App.jsx`: the calculator UI (React Bootstrap)
 
 ## Continuous integration
 
