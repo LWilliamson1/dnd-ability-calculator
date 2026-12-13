@@ -11,7 +11,7 @@ Built with [React 19](https://react.dev) and [Vite](https://vite.dev), tested wi
 
 ## Requirements
 
-- Node.js 22.22+ or 24.15+ (see `.nvmrc`; run `nvm use` to switch)
+- Node.js 26 (see `.nvmrc`; run `nvm use` to switch)
 
 ## Getting started
 
@@ -49,5 +49,5 @@ preview URL.
 ## Continuous integration
 
 GitHub Actions (`.github/workflows/ci.yml`) runs lint, tests, build and
-`npm audit` on Node 22 and 24 for every push and pull request. Dependabot
+`npm audit` on Node 26 for every push and pull request. Dependabot
 (`.github/dependabot.yml`) opens weekly grouped dependency updates.
