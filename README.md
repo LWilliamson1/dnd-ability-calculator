@@ -51,3 +51,6 @@ preview URL.
 GitHub Actions (`.github/workflows/ci.yml`) runs lint, tests, build and
 `npm audit` on Node 26 for every push and pull request. Dependabot
 (`.github/dependabot.yml`) opens weekly grouped dependency updates.
+Dependabot PRs that aren't major-version updates are set to auto-merge
+(squash) by `.github/workflows/dependabot-automerge.yml`; GitHub merges them
+only after the required CI checks pass.
